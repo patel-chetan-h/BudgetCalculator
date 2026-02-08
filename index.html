@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Budget Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Budget Calculator</h1>
+        <p class="sub">Track income and expenses, see your balance, and save your budget automatically.</p>
+    </header>
+
+    <main>
+        <!-- LEFT: Items -->
+        <section class="card">
+            <div class="head">
+                <h2>Add entries</h2>
+                <span class="muted" id="monthLabel"></span>
+            </div>
+            <div class="body">
+                <div class="row" style="margin-bottom:12px">
+                    <div class="field small">
+                        <label for="type">Type</label>
+                        <select id="type">
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="title">Title</label>
+                        <input id="title" placeholder="e.g., Salary / Rent / Groceries" />
+                    </div>
+                    <div class="field small">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option>General</option>
+                            <option>Housing</option>
+                            <option>Food</option>
+                            <option>Transport</option>
+                            <option>Bills</option>
+                            <option>Shopping</option>
+                            <option>Health</option>
+                            <option>Entertainment</option>
+                            <option>Savings</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="field tiny">
+                        <label for="amount">Amount</label>
+                        <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+                    </div>
+                    <button class="btn primary" id="addBtn" title="Add entry">➕ Add</button>
+                </div>
+
+                <div style="overflow:auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:100px">Type</th>
+                                <th>Title</th>
+                                <th style="width:140px">Category</th>
+                                <th style="width:140px">Amount</th>
+                                <th style="width:120px;text-align:right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="footer-actions" style="margin-top:12px">
+                    <div class="two-actions">
+                        <button class="btn ghost" id="exportBtn">⬇️ Export JSON</button>
+                        <button class="btn ghost" id="importBtn">⬆️ Import JSON</button>
+                        <input class="file" id="fileInput" type="file" accept="application/json" />
+                    </div>
+                    <button class="btn danger" id="clearBtn">🗑️ Clear All</button>
+                </div>
+
+                <div class="note">
+                    Tip: Your budget is saved automatically in this browser (LocalStorage).
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Summary -->
+        <aside class="card">
+            <div class="head">
+                <h2>Summary</h2>
+                <button class="btn ghost small" id="resetMonthBtn" title="Reset month label">📅 This month</button>
+            </div>
+            <div class="body">
+                <div class="grid2" style="margin-bottom:12px">
+                    <div>
+                        <label for="currency">Currency</label>
+                        <select id="currency">
+                            <option value="INR">INR (₹)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="AED">AED (د.إ)</option>
+                            <option value="SGD">SGD ($)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="month">Label (optional)</label>
+                        <input id="month" placeholder="e.g., Feb 2026" />
+                    </div>
+                </div>
+
+                <div class="kpis">
+                    <div class="kpi">
+                        <div class="label">Total Income</div>
+                        <div class="value" id="incomeTotal">—</div>
+                        <div class="muted" style="font-size:12px;margin-top:4px" id="incomeCount"></div>
+                    </div>
+                    <div class="kpi">
+                        <div class="label">Total Expenses</div>
+                        <div class="value" id="expenseTotal">—</div>
+                        <div class="muted" style="font-size:12px;margin-top:4px" id="expenseCount"></div>
+                    </div>
+                    <div class="kpi good">
+                        <div class="label">Balance</div>
+                        <div class="value" id="balance">—</div>
+                        <div class="muted" style="font-size:12px;margin-top:4px" id="balanceHint"></div>
+                    </div>
+                    <div class="kpi bad">
+                        <div class="label">% Spent (of income)</div>
+                        <div class="value" id="spentPct">—</div>
+                        <div class="bar" aria-label="Spending progress">
+                            <div id="barFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border:0;border-top:1px solid rgba(255,255,255,.08);margin:14px 0">
+
+                <div class="muted" style="font-size:12px;margin-bottom:8px">
+                    Quick breakdown (Expenses by category)
+                </div>
+                <div id="breakdown" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+        </aside>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
